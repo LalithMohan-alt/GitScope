@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08080f">
+  <title>GitScope — Code Intelligence Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="aurora aurora-one"></div>
+  <div class="aurora aurora-two"></div>
+  <div class="aurora aurora-three"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="GitScope home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 3.5 27 9.7v12.6L16 28.5 5 22.3V9.7z" />
+            <circle cx="16" cy="11" r="2" />
+            <circle cx="11" cy="20.5" r="2" />
+            <circle cx="21" cy="20.5" r="2" />
+            <path d="M15 12.9 12 18.6M17 12.9l3 5.7M13 20.5h6" />
+          </svg>
+        </span>
+        <span class="brand-name">GitScope</span>
+      </a>
+
+      <div class="side-section">
+        <div class="side-label">NAVIGATION</div>
+        <button class="nav-item active" data-view="overview" id="nav-overview" title="Press 1 for Overview">
+          <span class="nav-glyph">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.2" y="3.2" width="7.2" height="7.2" rx="1.8" />
+              <rect x="13.6" y="3.2" width="7.2" height="7.2" rx="1.8" />
+              <rect x="3.2" y="13.6" width="7.2" height="7.2" rx="1.8" />
+              <rect x="13.6" y="13.6" width="7.2" height="7.2" rx="1.8" />
+              <path d="M6.8 6.8h.01M17.2 6.8h.01M6.8 17.2h.01M17.2 17.2h.01" stroke-width="2.4" />
+            </svg>
+          </span><span class="nav-text">Overview</span><kbd class="nav-key">1</kbd>
+        </button>
+        <button class="nav-item" data-view="architecture" id="nav-architecture" title="Press 2 for Architecture map">
+          <span class="nav-glyph">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="4.8" r="2.2" />
+              <circle cx="4.8" cy="18.4" r="2.2" />
+              <circle cx="19.2" cy="18.4" r="2.2" />
+              <path d="M10.7 6.8 6.3 16.3M13.3 6.8l4.4 9.5M7 18.4h10" />
+            </svg>
+          </span><span class="nav-text">Architecture map</span><kbd class="nav-key">2</kbd>
+        </button>
+        <button class="nav-item" data-view="files" id="nav-files" title="Press 3 for File explorer">
+          <span class="nav-glyph">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.4 7.2a1.8 1.8 0 0 1 1.8-1.8h3.7l2 2.5h7.7a1.8 1.8 0 0 1 1.8 1.8v8.7a1.8 1.8 0 0 1-1.8 1.8H5.2a1.8 1.8 0 0 1-1.8-1.8z" />
+              <path d="M7.4 12.3h9.2M7.4 15.9h5.8" />
+            </svg>
+          </span><span class="nav-text">File explorer</span><kbd class="nav-key">3</kbd>
+        </button>
+        <button class="nav-item" data-view="intelligence" id="nav-intelligence" title="Press 4 for Intelligence">
+          <span class="nav-glyph">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3.3 20 7.7v8.6L12 20.7 4 16.3V7.7z" />
+              <path d="m8.4 13.6 2.1-3.1 2.3 2.3 2.8-4.2" />
+              <circle cx="8.4" cy="13.6" r=".9" fill="currentColor" stroke="none" />
+              <circle cx="15.6" cy="8.6" r=".9" fill="currentColor" stroke="none" />
+            </svg>
+          </span><span class="nav-text">Intelligence</span><kbd class="nav-key">4</kbd>
+        </button>
+        <button class="nav-item" data-view="report" id="nav-report" title="Press 5 for Technical brief">
+          <span class="nav-glyph">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.4 3.5h7.8l3.8 3.8v13.2H6.4z" />
+              <path d="M14.2 3.5v3.8h3.8" />
+              <path d="M9.4 11.2h5.4M9.4 14.6h5.4M9.4 18h3.2" />
+            </svg>
+          </span><span class="nav-text">Technical brief</span><kbd class="nav-key">5</kbd>
+        </button>
+      </div>
+
+      <div class="side-section recent-section">
+        <div class="side-label">RECENT ANALYSES</div>
+        <div id="recent-projects" class="recent-list">
+          <div class="muted small">No analyses yet.</div>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        <span class="engine-name">Local analysis engine</span>
+        <span class="live-pill">LIVE</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">Workspace <span>/</span> <b id="crumb-current">Overview</b></div>
+        <div class="top-actions">
+          <span class="engine-chip"><i></i> ENGINE ONLINE</span>
+          <span class="privacy"><span class="lock">⌑</span> Runs locally</span>
+          <button class="icon-btn" id="open-settings" title="LLM provider settings" aria-label="LLM provider settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.5 7h8.5M17 7h3.5M3.5 17h3.5M12 17h8.5" />
+              <circle cx="14.5" cy="7" r="2.3" />
+              <circle cx="9.5" cy="17" r="2.3" />
+            </svg>
+          </button>
+          <div class="avatar" title="GitScope">GS</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="hero-row">
+          <div class="hero-copy-block">
+            <div class="eyebrow"><span class="spark">✦</span> CODE INTELLIGENCE CONSOLE</div>
+            <h1>Map the code.<br><span class="gradient-text">Master the system.</span></h1>
+            <p class="hero-copy">Static structure, dependency signals and explainable ML insights — computed locally, never uploaded.</p>
+            <div class="hero-actions">
+              <label class="primary-btn" for="zip-input">Analyze a project <span>↗</span></label>
+              <button class="ghost-btn" id="try-sample">Run demo analysis <span>→</span></button>
+            </div>
+            <input id="zip-input" type="file" accept=".zip,application/zip" hidden>
+            <div class="upload-progress" id="upload-progress"><div class="progress-bar"></div></div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="radar">
+              <div class="radar-ring r1"></div>
+              <div class="radar-ring r2"></div>
+              <div class="radar-ring r3"></div>
+              <div class="radar-sweep"></div>
+              <div class="radar-core">✳</div>
+              <span class="radar-dot d1">PY</span>
+              <span class="radar-dot d2">JS</span>
+              <span class="radar-dot d3">DB</span>
+              <span class="radar-dot d4">ML</span>
+            </div>
+            <div class="hero-caption">ANALYSIS ENGINE <b>ONLINE</b></div>
+          </div>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <div class="empty-graphic">
+            <div class="empty-node n1">JS</div><div class="empty-node n2">PY</div><div class="empty-node n3">DB</div>
+            <div class="empty-lines"></div><div class="empty-center">✳</div>
+          </div>
+          <h3>Your next codebase, decoded.</h3>
+          <p>Zip a repository and get a structural map, role classifications, anomaly signals and a technical brief in seconds.</p>
+          <button class="text-btn" id="try-sample-empty">Explore the demo project <span>→</span></button>
+          <div class="empty-features">
+            <span>◫ Structural map</span><span>✦ Explainable ML</span><span>⌑ Local-only</span>
+          </div>
+        </div>
+
+        <div id="workspace" class="hidden">
+          <div class="project-strip">
+            <div class="strip-identity">
+              <span class="strip-label">ACTIVE ANALYSIS</span>
+              <strong id="project-label">—</strong>
+            </div>
+            <div class="strip-meta" id="project-meta">—</div>
+            <button class="subtle-btn" id="refresh-project" title="Reload analysis data">Refresh ↻</button>
+          </div>
+
+          <!-- OVERVIEW -->
+          <div id="view-overview" class="view">
+            <div class="kpi-grid" id="kpi-grid"></div>
+
+            <div class="panel kpi-detail hidden" id="kpi-detail">
+              <div class="detail-head">
+                <div>
+                  <div class="eyebrow" id="detail-eyebrow">DETAILS</div>
+                  <h3 id="detail-title">—</h3>
+                  <p class="muted small" id="detail-subtitle">—</p>
+                </div>
+                <div class="detail-tools">
+                  <input id="detail-search" class="search-input hidden" placeholder="Filter details...">
+                  <button class="subtle-btn" id="detail-close" title="Close details">✕</button>
+                </div>
+              </div>
+              <div class="detail-body" id="detail-body"></div>
+            </div>
+
+            <div class="overview-grid">
+              <div class="panel panel-wide">
+                <div class="panel-head">
+                  <div><div class="eyebrow">SYSTEM HEALTH</div><h3>Project quality index</h3></div>
+                  <span class="panel-icon">◎</span>
+                </div>
+                <div class="health-layout">
+                  <div class="health-ring" id="health-ring"><div class="health-inner"><b id="health-score">—</b><span>/ 100</span></div></div>
+                  <div class="health-details" id="health-details"></div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head"><div><div class="eyebrow">CODE COMPOSITION</div><h3>Languages</h3></div><span class="panel-icon">◒</span></div>
+                <div class="donut-wrap">
+                  <div class="donut" id="language-donut"><div class="donut-hole"><b id="donut-total">0</b><span>FILES</span></div></div>
+                  <div class="legend" id="language-legend"></div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head"><div><div class="eyebrow">PROJECT SHAPE</div><h3>Architecture hints</h3></div><span class="panel-icon">⌘</span></div>
+                <div id="architecture-list" class="architecture-list"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head"><div><div class="eyebrow">DETECTED SIGNALS</div><h3>At a glance</h3></div><span class="panel-icon">✧</span></div>
+                <div id="signal-grid" class="signal-grid"></div>
+              </div>
+
+              <div class="panel panel-wide">
+                <div class="panel-head">
+                  <div><div class="eyebrow">HOW IT CONNECTS</div><h3>Architecture map</h3></div>
+                  <button class="subtle-btn" data-goto="architecture">Open full map ↗</button>
+                </div>
+                <div id="mini-graph" class="graph-canvas compact"></div>
+              </div>
+
+              <div class="panel panel-wide ask-panel">
+                <div class="panel-head">
+                  <div><div class="eyebrow">ASK YOUR CODEBASE</div><h3>Project insight</h3></div>
+                  <span class="ai-pill" id="project-ai-pill">✦ LOCAL REASONING</span>
+                </div>
+                <div class="ask-row">
+                  <input id="project-question" placeholder="e.g. What does this project do and where is the complexity?">
+                  <button class="primary-btn compact" id="ask-project">Ask GitScope ↗</button>
+                </div>
+                <div id="project-answer" class="answer-box hidden"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ARCHITECTURE -->
+          <div id="view-architecture" class="view hidden">
+            <div class="architecture-layout">
+              <div class="architecture-main">
+                <div class="panel">
+                  <div class="panel-head">
+                    <div>
+                      <div class="eyebrow">INTERACTIVE EXPLORER</div>
+                      <h3>Dependency topology</h3>
+                      <p class="muted small">Every indexed file is shown. Curved links are resolvable local import hints.</p>
+                    </div>
+                    <div class="graph-tools">
+                      <input id="graph-search" class="search-input" placeholder="Find a node...">
+                      <select id="graph-language" class="select-input"><option value="all">All languages</option></select>
+                      <button class="subtle-btn" id="graph-fit" title="Reset filters and fit all nodes">Fit all ⤢</button>
+                    </div>
+                  </div>
+                  <div class="graph-stats" id="graph-stats"></div>
+                  <div id="full-graph" class="graph-canvas tall"></div>
+                  <div class="graph-legend">
+                    <span><i class="legend-dot purple"></i> Python</span>
+                    <span><i class="legend-dot blue"></i> JavaScript / TypeScript</span>
+                    <span><i class="legend-dot pink"></i> Other</span>
+                    <span><i class="legend-line"></i> import relationship</span>
+                    <span><i class="legend-dot green"></i> selected node</span>
+                  </div>
+                </div>
+                <div class="panel">
+                  <div class="panel-head"><div><div class="eyebrow">RELATIONSHIP LEDGER</div><h3>Detected import links</h3></div><span class="panel-icon">⌁</span></div>
+                  <div id="edge-table" class="edge-table"></div>
+                </div>
+              </div>
+
+              <aside class="panel node-detail" id="node-detail">
+                <div id="node-detail-empty" class="node-detail-empty">
+                  <div class="placeholder-icon">⌖</div>
+                  <h3>Node inspector</h3>
+                  <p>Select any node to see its role, structural metrics and direct import relationships.</p>
+                </div>
+                <div id="node-detail-body" class="hidden"></div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- FILES -->
+          <div id="view-files" class="view hidden">
+            <div class="files-layout">
+              <div class="panel files-panel">
+                <div class="panel-head">
+                  <div><div class="eyebrow">SOURCE INDEX</div><h3>Files in this project</h3></div>
+                </div>
+                <div class="file-tools-row">
+                  <input id="file-search" class="search-input" placeholder="Search files...">
+                  <select id="file-filter" class="select-input">
+                    <option value="all">All roles</option>
+                    <option value="backend">Backend</option>
+                    <option value="frontend">Frontend</option>
+                    <option value="database">Database</option>
+                    <option value="config">Config</option>
+                    <option value="test">Tests</option>
+                    <option value="docs">Docs</option>
+                    <option value="script">Scripts</option>
+                    <option value="unknown">Unknown</option>
+                  </select>
+                  <select id="file-sort" class="select-input">
+                    <option value="path">Sort: path</option>
+                    <option value="size">Sort: size</option>
+                    <option value="functions">Sort: functions</option>
+                    <option value="classes">Sort: classes</option>
+                  </select>
+                </div>
+                <div id="file-list" class="file-list"></div>
+              </div>
+
+              <div class="panel inspector-panel" id="file-detail">
+                <div id="file-placeholder" class="inspector-placeholder">
+                  <div class="placeholder-icon">⌁</div>
+                  <h3>File inspector</h3>
+                  <p>Select a file from the source index to inspect its code, structures, ML role, anomalies and relationships.</p>
+                </div>
+                <div id="file-inspector" class="hidden">
+                  <div class="inspector-head">
+                    <div>
+                      <div class="eyebrow">FILE INSPECTOR</div>
+                      <h3 id="file-title">—</h3>
+                      <div id="file-meta" class="muted small">—</div>
+                      <div id="symbol-focus" class="symbol-focus hidden"></div>
+                    </div>
+                    <span id="file-role" class="role-badge">—</span>
+                  </div>
+                  <div class="metric-strip" id="file-metrics"></div>
+                  <div class="tabs" role="tablist">
+                    <button class="tab-btn active" data-tab="code">Code</button>
+                    <button class="tab-btn" data-tab="structure">Structure</button>
+                    <button class="tab-btn" data-tab="ml">ML insights</button>
+                    <button class="tab-btn" data-tab="relations">Relations</button>
+                  </div>
+                  <div id="tab-code" class="tab-panel"><pre class="code-preview"><code id="file-content"></code></pre></div>
+                  <div id="tab-structure" class="tab-panel hidden"></div>
+                  <div id="tab-ml" class="tab-panel hidden"></div>
+                  <div id="tab-relations" class="tab-panel hidden"></div>
+                  <div class="inspector-actions">
+                    <button class="subtle-btn" id="explain-file">Explain this file ✦</button>
+                  </div>
+                  <div id="file-answer" class="answer-box hidden"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- INTELLIGENCE -->
+          <div id="view-intelligence" class="view hidden">
+            <div class="kpi-grid" id="intelligence-kpis"></div>
+            <div class="panel">
+              <div class="panel-head"><div><div class="eyebrow">EXPLAINABLE CHECKS</div><h3>Quality signals</h3></div><span class="panel-icon">✓</span></div>
+              <div id="quality-checks" class="check-grid"></div>
+            </div>
+            <div class="two-col">
+              <div class="panel">
+                <div class="panel-head"><div><div class="eyebrow">FILE ROLES</div><h3>Classification distribution</h3></div><span class="panel-icon">✦</span></div>
+                <div id="role-distribution" class="role-distribution"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><div><div class="eyebrow">COMPLEXITY LEADERS</div><h3>Hotspots</h3></div><span class="panel-icon">⌁</span></div>
+                <div id="hotspot-list" class="hotspot-list"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><div><div class="eyebrow">OUTLIER DETECTION</div><h3>Anomalies</h3></div><span class="panel-icon">◉</span></div>
+              <div id="anomaly-list" class="anomaly-list"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><div><div class="eyebrow">NEAR-DUPLICATE SIGNALS</div><h3>Similarity clusters</h3></div><span class="panel-icon">⧉</span></div>
+              <div id="similarity-list" class="similarity-list"></div>
+            </div>
+          </div>
+
+          <!-- REPORT -->
+          <div id="view-report" class="view hidden">
+            <div class="panel report-panel">
+              <div class="panel-head">
+                <div><div class="eyebrow">GENERATED BRIEF</div><h3>Technical documentation</h3></div>
+                <div class="report-actions">
+                  <button class="subtle-btn" id="copy-report">Copy .md</button>
+                  <button class="subtle-btn" id="toggle-raw">View raw .md</button>
+                </div>
+              </div>
+              <div id="report-content" class="report-content">Loading report…</div>
+              <div class="report-ask">
+                <span>Formatted for readability. Need the Markdown source?</span>
+                <button class="subtle-btn" id="download-report">Download .md ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer>GITSCOPE <span>·</span> STRUCTURAL INTELLIGENCE, LOCALLY COMPUTED</footer>
+      </section>
+    </main>
+  </div>
+
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="panel-head">
+        <div><div class="eyebrow">OPTIONAL INTEGRATION</div><h3 id="settings-title">LLM provider</h3></div>
+        <button class="modal-close" id="close-settings" aria-label="Close settings">×</button>
+      </div>
+      <p class="modal-intro">GitScope works fully offline. Enable a provider for semantic answers to your questions. Any OpenAI-compatible endpoint works — Ollama, LM Studio, vLLM or a hosted API.</p>
+
+      <label class="llm-toggle">
+        <input type="checkbox" id="llm-enabled">
+        <span><b>Enable semantic answers</b><em>Off by default — local structural summaries remain the fallback.</em></span>
+      </label>
+
+      <div class="llm-fields">
+        <label>Endpoint base URL
+          <input id="llm-base" type="text" spellcheck="false" placeholder="http://127.0.0.1:11434/v1">
+        </label>
+        <label>Model
+          <input id="llm-model" type="text" spellcheck="false" placeholder="llama3.2">
+        </label>
+        <label>API key <em>optional</em>
+          <input id="llm-key" type="password" autocomplete="off" placeholder="not needed for local servers">
+        </label>
+      </div>
+
+      <div class="llm-presets">
+        <span>Presets</span>
+        <button class="subtle-btn" data-preset="ollama">Ollama</button>
+        <button class="subtle-btn" data-preset="lmstudio">LM Studio</button>
+        <button class="subtle-btn" data-preset="openai">OpenAI</button>
+      </div>
+
+      <div id="llm-status" class="llm-status">Not tested yet.</div>
+
+      <div class="modal-actions">
+        <button class="subtle-btn" id="llm-test">Test connection</button>
+        <button class="primary-btn compact" id="llm-save">Save settings</button>
+      </div>
+      <p class="modal-note">When enabled, structural facts and a bounded source snippet are sent to this endpoint. Nothing leaves the machine while disabled.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

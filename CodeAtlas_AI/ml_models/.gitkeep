@@ -1,0 +1,2 @@
+# Trained models are saved here by backend.app.ml.file_classifier.train_from_csv().
+# The file_classifier.json artifact is generated locally and is not committed by default.
